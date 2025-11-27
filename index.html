@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>شراء الجواهر</title>
+
+<!-- إضافة خط Cairo -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+body {
+    font-family: "Cairo", sans-serif;
+    margin: 0;
+    padding: 20px;
+    background: #000;
+    color: white;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+/* شاشة الترحيب */
+.welcome-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.65);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 999;
+    animation: fadeIn 0.7s ease;
+}
+
+.welcome-box {
+    width: 80%;
+    max-width: 320px;
+    background: white;
+    color: black;
+    text-align: center;
+    padding: 20px;
+    border-radius: 18px;
+    animation: scaleIn 0.5s ease;
+    position: relative;
+    box-shadow: 0 0 25px rgba(255,255,255,0.5);
+}
+
+/* زر X */
+.welcome-close {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    font-size: 22px;
+    font-weight: bold;
+    cursor: pointer;
+    color: #000;
+    transition: 0.2s;
+}
+.welcome-close:hover {
+    transform: scale(1.2);
+    color: #ff0000;
+}
+
+.title {
+    text-align: center;
+    font-size: 30px;
+    margin-bottom: 25px;
+    animation: fadeIn 1s ease;
+    text-shadow: 0 0 12px #00b7ff;
+}
+
+/* الباقات */
+.pack-container {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.pack {
+    background: rgba(255,255,255,0.06);
+    padding: 15px;
+    border-radius: 15px;
+    text-align: center;
+    backdrop-filter: blur(6px);
+    border: 2px solid transparent;
+    animation: borderAnim 3s linear infinite;
+}
+
+.pack:hover {
+    transform: scale(1.05);
+    background: rgba(255,255,255,0.25);
+    box-shadow: 0 0 25px rgba(0, 174, 255, 0.8);
+}
+
+.buy-btn {
+    margin-top: 10px;
+    padding: 10px 20px;
+    border: none;
+    background: linear-gradient(90deg, #00a6ff, #006aff);
+    color: white;
+    border-radius: 10px;
+    font-size: 16px;
+    transition: 0.3s;
+    box-shadow: 0 0 10px #3bbcff;
+}
+
+.buy-btn:hover {
+    transform: translateY(-3px) scale(1.03);
+    box-shadow: 0 0 18px #66caff;
+}
+
+/* نافذة الشراء */
+.popup-bg {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.6);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    animation: fadeIn 0.4s ease;
+}
+
+.popup {
+    width: 85%;
+    max-width: 350px;
+    background: white;
+    color: black;
+    padding: 20px;
+    border-radius: 15px;
+    animation: scaleIn 0.4s ease;
+    box-shadow: 0 0 25px rgba(255,255,255,0.5);
+}
+
+.close {
+    float: left;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+input {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #888;
+}
+
+.send-btn {
+    width: 100%;
+    padding: 12px;
+    border: none;
+    background: linear-gradient(90deg, #0a4fff, #0032b8);
+    color: white;
+    border-radius: 10px;
+    font-size: 18px;
+    box-shadow: 0 0 12px #2669ff;
+    transition: 0.3s;
+}
+
+.send-btn:hover {
+    transform: scale(1.04);
+    box-shadow: 0 0 18px #5f8cff;
+}
+
+/* مؤثرات */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scaleIn {
+    from { transform: scale(0.7); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}
+@keyframes borderAnim {
+    0% { border-color: #ff004c; }
+    25% { border-color: #ffae00; }
+    50% { border-color: #00e1ff; }
+    75% { border-color: #9d00ff; }
+    100% { border-color: #ff004c; }
+}
+</style>
+</head>
+
+<body>
+
+<!-- شاشة الترحيب -->
+<div class="welcome-bg" id="welcomeBg">
+    <div class="welcome-box">
+
+        <!-- زر X -->
+        <span class="welcome-close" onclick="closeWelcome()">✖</span>
+
+        <h2>مرحباً بك في متجر</h2>
+        <p><b>تحديث : 1.1</b><br>
+        مميزات : تم تغيير شكل و تغيير الخط ✅<br>
+        <span style="font-size:14px; color:#444;">ᴅᴇᴠ ʙʏ ⚙️ : ꜱᴀᴅx_71</span>
+        </p>
+
+    </div>
+</div>
+
+<h1 class="title">اختر باقة الجواهر</h1>
+
+<div class="pack-container">
+
+    <div class="pack">
+        <h2>💎120 جوهرة</h2>
+        <p>السعر: 100 دينار</p>
+        <button class="buy-btn" onclick="openPopup('120 جوهرة', 100)">شراء</button>
+    </div>
+
+    <div class="pack">
+        <h2>💎200 جوهرة</h2>
+        <p>السعر: 150 دينار</p>
+        <button class="buy-btn" onclick="openPopup('200 جوهرة', 150)">شراء</button>
+    </div>
+
+    <div class="pack">
+        <h2>💎350 جوهرة</h2>
+        <p>السعر: 300 دينار</p>
+        <button class="buy-btn" onclick="openPopup('350 جوهرة', 300)">شراء</button>
+    </div>
+</div>
+
+<!-- نافذة الشراء -->
+<div class="popup-bg" id="popupBg">
+    <div class="popup">
+        <span class="close" onclick="closePopup()">✖</span>
+
+        <h2 id="packTitle">باقة</h2>
+        <div id="priceBox" style="margin-bottom:10px; font-size:17px;"></div>
+
+        <form method="POST" action="https://formsubmit.co/imadmlk309@gmail.com">
+
+            <input type="hidden" name="_next" value="https://imadmlk309-netizen.github.io/shop7game/">
+
+            <input type="hidden" id="selectedPack" name="الباقة">
+
+            <input type="text" name="الاسم الكامل" placeholder="الاسم الكامل" required>
+
+            <input type="email" name="البريد الإلكتروني" placeholder="البريد الإلكتروني" required>
+
+            <input type="text" id="coupon" name="كوبون" placeholder="ضع كود كوبون (اختياري)" oninput="applyCoupon()">
+
+            <button class="send-btn">إرسال المعلومات</button>
+        </form>
+    </div>
+</div>
+
+<script>
+let originalPrice = 0;
+
+function closeWelcome() {
+    document.getElementById("welcomeBg").style.display = "none";
+}
+
+// إغلاق شاشة الترحيب بزر ESC
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        document.getElementById("welcomeBg").style.display = "none";
+    }
+});
+
+function openPopup(pack, price) {
+    originalPrice = price;
+    document.getElementById("popupBg").style.display = "flex";
+
+    document.getElementById("packTitle").innerText = pack;
+    document.getElementById("selectedPack").value = pack;
+
+    document.getElementById("priceBox").innerHTML = `السعر: <b>${price} دينار</b>`;
+}
+
+function closePopup() {
+    document.getElementById("popupBg").style.display = "none";
+    document.getElementById("coupon").value = "";
+}
+
+// إغلاق نافذة الشراء بزر ESC
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") {
+        closePopup();
+    }
+});
+
+// إغلاق بالنقر خارج النافذة
+window.onclick = function(e) {
+    if (e.target === document.getElementById("popupBg")) {
+        closePopup();
+    }
+}
+
+function applyCoupon() {
+    let code = document.getElementById("coupon").value.trim();
+    let priceBox = document.getElementById("priceBox");
+
+    if (code === "MK900") {
+        let newPrice = originalPrice - (originalPrice * 0.10);
+        priceBox.innerHTML = `السعر بعد الخصم: <b>${newPrice} دينار</b> 💙`;
+    } else {
+        priceBox.innerHTML = `السعر: <b>${originalPrice} دينار</b>`;
+    }
+}
+</script>
+
+</body>
+</html>
